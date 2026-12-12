@@ -57,16 +57,25 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="mock-tests"
         options={{
-          title: "Test Series",
+          title: "Tests",
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="clipboard-outline" size={size} color={color} />
           ),
         }}
       />
       <Tabs.Screen
+        name="study-material"
+        options={{
+          title: "Materials",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="folder-open-outline" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="all-courses"
         options={{
-          title: "All Courses",
+          title: "Explore",
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="grid-outline" size={size} color={color} />
           ),
@@ -75,7 +84,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="courses"
         options={{
-          title: "My Courses",
+          title: "Courses",
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="library-outline" size={size} color={color} />
           ),
