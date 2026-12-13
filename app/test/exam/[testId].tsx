@@ -541,6 +541,7 @@ export default function ExamScreen() {
         <View style={styles.optionsList}>
           {currentQuestion.options.map((optionText, optIdx) => {
             const isSelected = currentSelectedOption === optIdx;
+            const optionImageUrl = currentQuestion.option_images?.[optIdx]?.trim();
             return (
               <Pressable
                 key={optIdx}
@@ -550,9 +551,33 @@ export default function ExamScreen() {
                 <Text style={[styles.optionNumber, isSelected && styles.optionNumberSelected]}>
                   {optIdx + 1}.
                 </Text>
-                <Text style={[styles.optionContent, isSelected && styles.optionContentSelected]}>
-                  {optionText}
-                </Text>
+                <View style={styles.optionBodyWrap}>
+                  {optionText ? (
+                    <Text style={[styles.optionContent, isSelected && styles.optionContentSelected]}>
+                      {optionText}
+                    </Text>
+                  ) : null}
+                  {optionImageUrl ? (
+                    <Pressable
+                      style={styles.optionImagePressable}
+                      onPress={(e) => {
+                        e?.stopPropagation?.();
+                        setSelectedImageForZoom(optionImageUrl);
+                      }}
+                    >
+                      <ExpoImage
+                        source={{ uri: optionImageUrl }}
+                        style={styles.optionImage}
+                        contentFit="contain"
+                        transition={200}
+                      />
+                      <View style={styles.optionZoomPill}>
+                        <Ionicons name="scan-outline" size={12} color="#FFFFFF" />
+                        <Text style={styles.optionZoomText}>Zoom</Text>
+                      </View>
+                    </Pressable>
+                  ) : null}
+                </View>
               </Pressable>
             );
           })}
@@ -1195,7 +1220,7 @@ const styles = StyleSheet.create({
   },
   optionCard: {
     flexDirection: "row",
-    alignItems: "center",
+    alignItems: "flex-start",
     paddingVertical: 14,
     paddingHorizontal: 16,
     backgroundColor: "#20232A",
@@ -1212,12 +1237,16 @@ const styles = StyleSheet.create({
     color: "#9CA3AF",
     fontSize: 15,
     fontWeight: "700",
+    marginTop: 1,
   },
   optionNumberSelected: {
     color: "#3B82F6",
   },
-  optionContent: {
+  optionBodyWrap: {
     flex: 1,
+    gap: 8,
+  },
+  optionContent: {
     color: "#E5E7EB",
     fontSize: 15,
     lineHeight: 21,
@@ -1225,6 +1254,41 @@ const styles = StyleSheet.create({
   },
   optionContentSelected: {
     color: "#FFFFFF",
+    fontWeight: "600",
+  },
+  optionImagePressable: {
+    position: "relative",
+    width: "100%",
+    height: 140,
+    borderRadius: 8,
+    backgroundColor: "#18191D",
+    borderWidth: 1,
+    borderColor: "#2F3542",
+    justifyContent: "center",
+    alignItems: "center",
+    overflow: "hidden",
+    padding: 6,
+  },
+  optionImage: {
+    width: "100%",
+    height: "100%",
+    borderRadius: 6,
+  },
+  optionZoomPill: {
+    position: "absolute",
+    bottom: 6,
+    right: 6,
+    backgroundColor: "rgba(0, 0, 0, 0.72)",
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+    borderRadius: 5,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 3,
+  },
+  optionZoomText: {
+    color: "#FFFFFF",
+    fontSize: 10,
     fontWeight: "600",
   },
   bottomBar: {

@@ -649,6 +649,7 @@ export default function TestResultScreen() {
                 {currentQ.options.map((optText, optIdx) => {
                   const isUserSelection = currentAnswer?.selected_option === optIdx;
                   const isCorrectOption = optIdx === currentQ.correct_option_index;
+                  const optionImageUrl = currentQ.option_images?.[optIdx]?.trim();
 
                   let optionStyle = styles.neutralOption;
                   let badge = null;
@@ -675,7 +676,26 @@ export default function TestResultScreen() {
                     <View key={optIdx} style={[styles.optionCard, optionStyle]}>
                       <View style={styles.optionHeaderRow}>
                         <Text style={styles.optionIndex}>{optIdx + 1}.</Text>
-                        <Text style={styles.optionText}>{optText}</Text>
+                        <View style={styles.optionContentCol}>
+                          {optText ? <Text style={styles.optionText}>{optText}</Text> : null}
+                          {optionImageUrl ? (
+                            <Pressable
+                              style={styles.optionImagePressable}
+                              onPress={() => setSelectedImageForZoom(optionImageUrl)}
+                            >
+                              <ExpoImage
+                                source={{ uri: optionImageUrl }}
+                                style={styles.optionImage}
+                                contentFit="contain"
+                                transition={200}
+                              />
+                              <View style={styles.optionZoomPill}>
+                                <Ionicons name="scan-outline" size={12} color="#FFFFFF" />
+                                <Text style={styles.optionZoomText}>Zoom</Text>
+                              </View>
+                            </Pressable>
+                          ) : null}
+                        </View>
                       </View>
                       {badge}
                     </View>
@@ -693,8 +713,9 @@ export default function TestResultScreen() {
                   {currentQ.explanation ||
                     "Correct option is " +
                       (currentQ.correct_option_index + 1) +
-                      ". " +
-                      (currentQ.options[currentQ.correct_option_index] || "")}
+                      (currentQ.options[currentQ.correct_option_index]
+                        ? ". " + currentQ.options[currentQ.correct_option_index]
+                        : "")}
                 </Text>
               </View>
 
@@ -1407,11 +1428,49 @@ const styles = StyleSheet.create({
     marginRight: 8,
     width: 20,
   },
-  optionText: {
+  optionContentCol: {
     flex: 1,
+    gap: 8,
+  },
+  optionText: {
     color: "#FFFFFF",
     fontSize: 14,
     lineHeight: 20,
+  },
+  optionImagePressable: {
+    position: "relative",
+    width: "100%",
+    height: 136,
+    borderRadius: 8,
+    backgroundColor: "#18191D",
+    borderWidth: 1,
+    borderColor: "#2F3542",
+    justifyContent: "center",
+    alignItems: "center",
+    overflow: "hidden",
+    padding: 6,
+  },
+  optionImage: {
+    width: "100%",
+    height: "100%",
+    borderRadius: 6,
+  },
+  optionZoomPill: {
+    position: "absolute",
+    bottom: 6,
+    right: 6,
+    backgroundColor: "rgba(0, 0, 0, 0.72)",
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+    borderRadius: 5,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 3,
+  },
+  optionZoomText: {
+    color: "#FFFFFF",
+    fontSize: 10,
+    fontWeight: "600",
   },
   optionBadgeGreen: {
     flexDirection: "row",

@@ -119,6 +119,7 @@ export interface DatabaseTestQuestion {
   question_text: string;
   question_image_url: string | null;
   options: string[]; // 4 options
+  option_images?: (string | null)[] | null;
   correct_option_index: number;
   explanation: string | null;
   order_index: number;
