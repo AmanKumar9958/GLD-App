@@ -50,3 +50,5 @@ node-modules/
 .env.local
 security_audit_report.md
 /screen_design
+
+conversation_summary.md

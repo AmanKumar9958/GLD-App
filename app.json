@@ -10,14 +10,14 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.solostackdev.gldshikshalaya"
+      "bundleIdentifier": "com.codewavestudioapp.gldshikshalaya"
     },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE"
       },
       "googleServicesFile": "./google-services.json",
-      "package": "com.solostackdev.gldshikshalaya",
+      "package": "com.codewavestudioapp.gldshikshalaya",
       "versionCode": 5,
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
