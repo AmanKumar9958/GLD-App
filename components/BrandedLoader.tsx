@@ -72,8 +72,8 @@ export default function BrandedLoader() {
             ]}
           />
         </View>
-        <Text style={[styles.progressText, { color: colors.textSecondary }]}>
-          Loading... {progress}%
+        <Text style={[styles.progressText, { color: colors.textSecondary, fontFamily: "JetBrainsMono_500Medium" }]}>
+          {progress}%
         </Text>
       </View>
     </View>
