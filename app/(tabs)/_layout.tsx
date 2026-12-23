@@ -30,8 +30,12 @@ export default function TabsLayout() {
       headerShown: false,
       animation: "shift" as const,
       sceneStyle,
-      tabBarActiveTintColor: isDark ? colors.white : colors.primary,
+      tabBarActiveTintColor: colors.primary,
       tabBarInactiveTintColor: isDark ? colors.textSecondary : colors.tabInactive,
+      tabBarLabelStyle: {
+        fontFamily: "Inter_500Medium",
+        fontSize: 11,
+      },
       tabBarStyle,
     }),
     [colors.white, colors.primary, colors.textSecondary, colors.tabInactive, isDark, tabBarStyle, sceneStyle]
