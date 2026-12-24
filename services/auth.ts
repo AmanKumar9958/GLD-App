@@ -38,6 +38,24 @@ function configureGoogleSignIn(): void {
   isGoogleConfigured = true;
 }
 
+export async function signInWithEmail(email: string, password: string) {
+  const trimmedEmail = email.trim();
+  if (!trimmedEmail || !password) {
+    throw new Error("Please enter both email and password.");
+  }
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: trimmedEmail,
+    password,
+  });
+
+  if (error) {
+    throw new Error(error.message || "Invalid email or password.");
+  }
+
+  return data;
+}
+
 export async function signInWithGoogle() {
   configureGoogleSignIn();
 
@@ -105,6 +123,8 @@ export async function signUpWithEmail(email: string, pass: string) {
   return data;
 }
 
+export async function signInWithGoogle() {
+
 export async function signInWithEmail(email: string, pass: string) {
   const { data, error } = await supabase.auth.signInWithPassword({
     email,
@@ -114,6 +134,8 @@ export async function signInWithEmail(email: string, pass: string) {
   if (error) throw error;
   return data;
 }
+
+export async function signInWithGoogle() {
 
 export async function signOutCurrentUser() {
   try {
