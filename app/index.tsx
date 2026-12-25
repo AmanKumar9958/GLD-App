@@ -11,6 +11,7 @@ import {
   Pressable,
   StyleSheet,
   Text,
+  TextInput,
   TouchableOpacity,
   UIManager,
   View,
@@ -20,7 +21,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import Spinner from "../components/Spinner";
 import { useAuth } from "../context/AuthContext";
-import { signInWithGoogle } from "../services/auth";
+import { signInWithEmail, signInWithGoogle } from "../services/auth";
 import { supabase } from "../services/supabase";
 
 const { width: SCREEN_WIDTH } = Dimensions.get("window");
@@ -68,6 +69,9 @@ const trustBadges = [
 export default function Index() {
   const { isAuthResolved, isAuthenticated } = useAuth();
   const [isSigningIn, setIsSigningIn] = useState(false);
+  const [showTesterLogin, setShowTesterLogin] = useState(false);
+  const [testerEmail, setTesterEmail] = useState("");
+  const [testerPassword, setTesterPassword] = useState("");
   const [currentQuoteIndex, setCurrentQuoteIndex] = useState(0);
 
   // ─── Animations ────────────────────────────────────────────
@@ -251,6 +255,20 @@ export default function Index() {
   });
 
   // ─── Handlers ─────────────────────────────────────────────
+  const handleTesterSignIn = async () => {
+    try {
+      setIsSigningIn(true);
+      await signInWithEmail(testerEmail, testerPassword);
+    } catch (error: any) {
+      Alert.alert(
+        "Sign-In Failed",
+        error?.message || "Invalid email or password."
+      );
+    } finally {
+      setIsSigningIn(false);
+    }
+  };
+
   const handleGoogleSignIn = async () => {
     try {
       setIsSigningIn(true);
@@ -458,6 +476,50 @@ export default function Index() {
               )}
             </AppGradient>
           </Pressable>
+
+          <TouchableOpacity
+            style={styles.testerToggle}
+            onPress={() => setShowTesterLogin((prev) => !prev)}
+            activeOpacity={0.7}
+          >
+            <Text style={styles.testerToggleText}>
+              {showTesterLogin ? "Hide Reviewer Sign In" : "Reviewer / Tester Sign In"}
+            </Text>
+          </TouchableOpacity>
+
+          {showTesterLogin && (
+            <View style={styles.testerBox}>
+              <TextInput
+                style={styles.testerInput}
+                placeholder="Email"
+                placeholderTextColor="#736E66"
+                autoCapitalize="none"
+                keyboardType="email-address"
+                value={testerEmail}
+                onChangeText={setTesterEmail}
+              />
+              <TextInput
+                style={styles.testerInput}
+                placeholder="Password"
+                placeholderTextColor="#736E66"
+                secureTextEntry
+                value={testerPassword}
+                onChangeText={setTesterPassword}
+              />
+              <Pressable
+                style={({ pressed }) => [
+                  styles.testerSubmit,
+                  pressed && { opacity: 0.88 },
+                ]}
+                onPress={handleTesterSignIn}
+                disabled={isSigningIn}
+              >
+                <Text style={styles.testerSubmitText}>
+                  {isSigningIn ? "Signing in..." : "Sign In"}
+                </Text>
+              </Pressable>
+            </View>
+          )}
         </Animated.View>
 
         {/* ─── Footer ───────────────────────────────────── */}
@@ -710,5 +772,45 @@ const styles = StyleSheet.create({
     color: "#8090C0",
     fontWeight: "500",
   },
-
+  testerToggle: {
+    marginTop: 12,
+    alignItems: "center",
+    paddingVertical: 6,
+  },
+  testerToggleText: {
+    fontSize: 13,
+    fontFamily: "Inter_500Medium",
+    color: "#52504A",
+  },
+  testerBox: {
+    marginTop: 10,
+    backgroundColor: "#FCFBF8",
+    borderRadius: 12,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: "rgba(24, 24, 27, 0.10)",
+    gap: 10,
+  },
+  testerInput: {
+    backgroundColor: "#F7F4EE",
+    borderWidth: 1,
+    borderColor: "rgba(24, 24, 27, 0.12)",
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 14,
+    fontFamily: "Inter_400Regular",
+    color: "#18181B",
+  },
+  testerSubmit: {
+    backgroundColor: "#18181B",
+    borderRadius: 8,
+    paddingVertical: 12,
+    alignItems: "center",
+  },
+  testerSubmitText: {
+    color: "#FCFBF8",
+    fontSize: 14,
+    fontFamily: "Inter_600SemiBold",
+  },
 });
